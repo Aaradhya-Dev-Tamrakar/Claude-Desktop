@@ -2,7 +2,7 @@
 name: chat-archiver
 description: >-
   Universal AI chat archiver for downloading and archiving shared conversation links
-  (such as ChatGPT share URLs, etc.) as clean, structured Markdown history files directly
+  (such as ChatGPT, Google Gemini share URLs, etc.) as clean, structured Markdown history files directly
   into the active repository, workspace, or research archives (e.g. brainstorm/research/transcripts).
 ---
 
@@ -33,6 +33,19 @@ save-chat "<URL>" --dir "f:/Aaradhya-Dev-Tamrakar/brainstorm/research/transcript
 ### 4. Custom Filename / Output Path
 ```bash
 save-chat "<URL>" -o "path/to/custom_name.md"
+```
+
+### 5. Append Mode (Continuation of Last / Specified Transcript)
+To append a shared continuation session directly to the most recent transcript doc:
+```bash
+save-chat "<URL>" --append
+# or short form:
+save-chat "<URL>" -a
+```
+
+To append to a specific file:
+```bash
+save-chat "<URL>" --append "path/to/existing_transcript.md"
 ```
 
 The `save-chat` command runs in under 1 second, automatically parses the conversation data, strips citation noise, cleans formatting, and writes the structured markdown file directly to disk with zero manual token overhead.

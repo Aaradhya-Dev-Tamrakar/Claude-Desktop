@@ -1,22 +1,42 @@
 [
   {
-    "Account": "user2",
-    "CdpPort": 9223,
-    "Hwnd": 659350,
-    "LaunchedAt": "2026-10-08T19:24:11Z",
-    "Nickname": "dev83",
+    "Account": "user9",
+    "Nickname": "adevtm",
+    "Role": "worker",
     "PreferredModel": "Sonnet 5",
-    "Role": "orchestrator",
-    "ThinkingBudget": 0
+    "ThinkingBudget": 0,
+    "CdpPort": 9230,
+    "LaunchedAt": "2026-10-23T14:18:24Z",
+    "Hwnd": 987004
   },
   {
-    "Account": "user3",
-    "CdpPort": 9224,
-    "Hwnd": 462482,
-    "LaunchedAt": "2026-10-08T19:24:13Z",
-    "Nickname": "xavier",
-    "PreferredModel": "Haiku 4.5",
-    "Role": "worker_scout",
-    "ThinkingBudget": 0
+    "Account": "user10",
+    "Nickname": "a.claude0",
+    "Role": "worker",
+    "PreferredModel": "Sonnet 5",
+    "ThinkingBudget": 0,
+    "CdpPort": 9231,
+    "LaunchedAt": "2026-10-23T14:18:26Z",
+    "Hwnd": 1444028
+  },
+  {
+    "Account": "user11",
+    "Nickname": "a.claude1",
+    "Role": "worker",
+    "PreferredModel": "Sonnet 5",
+    "ThinkingBudget": 0,
+    "CdpPort": 9232,
+    "LaunchedAt": "2026-10-23T14:18:27Z",
+    "Hwnd": 664946
+  },
+  {
+    "Account": "user12",
+    "Nickname": "bei7923",
+    "Role": "worker",
+    "PreferredModel": "Sonnet 5",
+    "ThinkingBudget": 0,
+    "CdpPort": 9233,
+    "LaunchedAt": "2026-10-23T14:18:28Z",
+    "Hwnd": 1117978
   }
 ]

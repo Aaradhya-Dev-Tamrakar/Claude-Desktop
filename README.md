@@ -57,7 +57,7 @@ This repository provides the interactive coordination hub for Claude Desktop on 
 
 To maintain system reliability and prevent operational drift, this repository enforces strict architectural boundaries:
 
-- **Zero Browser Automation**: Chromium DevTools Protocol (CDP) port automation (ports 9222–9229) is retired. All legacy browser scripts are archived in `legacy/`. Claude Desktop operates strictly as an interactive native Windows desktop application.
+- **Zero Browser Automation**: Chromium DevTools Protocol (CDP) port automation (ports 9222–9229) is retired. All legacy browser scripts are archived in `legacy/`. Claude Desktop operates strictly as an interactive native Windows desktop application. For full reverse-engineering decompilation and cryptographic proof of why CDP and remote debugging flags are permanently blocked by Anthropic's multi-tier defenses, see [`docs/why-remote-debugging-and-cdp-are-permanently-blocked-in-claude-desktop.md`](docs/why-remote-debugging-and-cdp-are-permanently-blocked-in-claude-desktop.md).
 - **Zero Background Daemons**: Launching a profile spawns no long-running PowerShell daemons. Claude Desktop communicates with FastMCP tools via standard stdio pipes managed by the Electron runtime.
 - **Zero Headless Worker Fleets**: Headless Copilot worker daemons, FastAPI HTTP endpoints, SQLite WAL task queues, and multi-account credit pooling belong exclusively to `Fleet-Orchestrator`.
 - **Zero Automatic Commit Churn**: Opening or closing profiles never generates automated git commits. Version control is explicit and verified before each push.
@@ -97,7 +97,8 @@ Claude-Desktop/
 ├── LICENSE
 │
 ├── docs/                          # Architectural deep dives & engineering case studies
-│   └── how-we-decoupled-claude-desktop-from-windows-terminal-job-object.md
+│   ├── how-we-decoupled-claude-desktop-from-windows-terminal-job-object.md
+│   └── why-remote-debugging-and-cdp-are-permanently-blocked-in-claude-desktop.md
 │
 ├── orchestrator-state/            # Filesystem coordination state contract
 │   ├── SCHEMA.md                  # File contract & invariant documentation
