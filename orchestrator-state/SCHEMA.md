@@ -215,5 +215,24 @@ in-session via shared scratchpads:
 - `read_scratchpad(scratchpad_id="shared")`: Reads the current shared scratchpad.
 - `append_scratchpad(content="...", author="userX", heading="...")`: Appends timestamped log.
 - `overwrite_scratchpad(content="...", author="userX")`: Rewrites or consolidates state.
-- `get_context_bundle(account="...", scratchpad_id="shared")`: Automatically embeds the scratchpad.
+- `get_context_bundle(account="...", scratchpad_id="shared")`: Automatically embeds the scratchpad, unread broker inbox messages, and recent `general` thread messages.
+
+## orchestrator-state/messages/\<thread_id\>/\<msg_id\>.json
+
+Live multiway messages are stored in SQLite (WAL) by the localhost broker daemon (`mcp-servers/broker/daemon.py`) and exported every 60 s (debounced) as one JSON file per message:
+
+```json
+{
+  "id": "msg_20261218T093000Z_a1b2c3d4",
+  "thread_id": "general",
+  "sender": "user1",
+  "recipient": "code",
+  "type": "request",
+  "reply_to": null,
+  "body": "...",
+  "created_at": "2026-12-18T09:30:00Z"
+}
+```
+
+`orchestrator-state/messages/` is gitignored on `main` and committed only to local `refs/heads/acc/<sender>` branches via `commit-tree` / `update-ref` (never touching `HEAD` or the working tree). Push `acc/*` explicitly via `.\sync.bat -AccBranches` (runs secret scan first).
 

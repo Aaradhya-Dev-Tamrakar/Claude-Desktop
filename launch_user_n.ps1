@@ -529,7 +529,8 @@ function Expand-TeamMcpPlaceholders {
     # matches Merge-McpServers' purity contract rather than mutating in place.
     param(
         [Parameter(Mandatory = $true)]$SharedConfig,
-        [Parameter(Mandatory = $true)][string]$RepoRoot
+        [Parameter(Mandatory = $true)][string]$RepoRoot,
+        [string]$Account = ""
     )
 
     $Expanded = $SharedConfig | ConvertTo-Json -Depth 10 | ConvertFrom-Json
@@ -539,12 +540,14 @@ function Expand-TeamMcpPlaceholders {
     }
 
     $Placeholder = "{{REPO_ROOT}}"
+    $AccountPlaceholder = "{{ACCOUNT}}"
 
     foreach ($serverName in $Expanded.mcpServers.PSObject.Properties.Name) {
         $server = $Expanded.mcpServers.$serverName
 
         if ($server.PSObject.Properties.Name -contains "command" -and $server.command -is [string]) {
             $server.command = $server.command.Replace($Placeholder, $RepoRoot)
+            if ($Account) { $server.command = $server.command.Replace($AccountPlaceholder, $Account) }
         }
 
         if ($server.PSObject.Properties.Name -contains "args" -and $server.args) {
@@ -552,6 +555,7 @@ function Expand-TeamMcpPlaceholders {
             for ($i = 0; $i -lt $server.args.Count; $i++) {
                 if ($server.args[$i] -is [string]) {
                     $server.args[$i] = $server.args[$i].Replace($Placeholder, $RepoRoot)
+                    if ($Account) { $server.args[$i] = $server.args[$i].Replace($AccountPlaceholder, $Account) }
                 }
             }
         }
@@ -560,6 +564,7 @@ function Expand-TeamMcpPlaceholders {
             foreach ($envKey in $server.env.PSObject.Properties.Name) {
                 if ($server.env.$envKey -is [string]) {
                     $server.env.$envKey = $server.env.$envKey.Replace($Placeholder, $RepoRoot)
+                    if ($Account) { $server.env.$envKey = $server.env.$envKey.Replace($AccountPlaceholder, $Account) }
                 }
             }
         }
@@ -661,7 +666,14 @@ function Sync-TeamMcpConfig {
             }
 
             try {
-                $Merged = Merge-McpServers -ProfileConfig $ProfileConfig -SharedConfig $SharedConfig
+                $targetAccount = $tgt.Name
+                if ($targetAccount -eq "NativeAppData") {
+                    $activeFile = Join-Path $ProfilesRoot ".active_profile"
+                    $targetAccount = if (Test-Path $activeFile) { (Get-Content $activeFile -Raw).Trim() } else { "user1" }
+                    if (-not $targetAccount) { $targetAccount = "user1" }
+                }
+                $TargetSharedConfig = Expand-TeamMcpPlaceholders -SharedConfig $SharedConfig -RepoRoot $RepoRoot -Account $targetAccount
+                $Merged = Merge-McpServers -ProfileConfig $ProfileConfig -SharedConfig $TargetSharedConfig
                 if (-not (Test-Path $tgt.Path)) {
                     New-Item -ItemType Directory -Force -Path $tgt.Path | Out-Null
                 }
