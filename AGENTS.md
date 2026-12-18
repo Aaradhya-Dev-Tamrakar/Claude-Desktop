@@ -84,7 +84,9 @@ The repository enforces a calibrated dual-track development model balancing foun
 1. **Decoupled Stdio FastMCP Coordination (Zero-CDP)**:
    - Chromium DevTools Protocol (CDP) puppeteering (`ports 9222-9229`, multi-window Electron instances consuming 1.17 GB RAM per window, virtual desktops) is **permanently retired**. All legacy scripts reside in [`legacy/`](legacy/).
    - Claude Desktop operates normally as an interactive desktop client communicating via standard stdio JSON-RPC (`team-mcp.json`).
-   - The primary coordination engine is `mcp-servers/orchestrator-mcp/run_server.py`.
+   - The primary coordination engine is `mcp-servers/broker/` (persistent localhost daemon `daemon.py` + per-instance stdio shim `shim.py`, preserving all `mcp-servers/orchestrator-mcp/run_server.py` tools).
+   - Each instance receives its identity via `ORCH_ACCOUNT` (injected by `launch_user_n.ps1` via `{{ACCOUNT}}`, or `ORCH_ACCOUNT=code` for Claude Code).
+   - Broker message state is committed to local-only `acc/<account>` branches via `commit-tree` (never touching `HEAD` or the working tree); push `acc/*` only via `.\sync.bat -AccBranches`.
 2. **Filesystem Coordination State Contract (`orchestrator-state/SCHEMA.md`)**:
    - `tasks/<task_id>.json`: Task definitions (`kind: "code"|"text"`, `status: "pending"|"claimed"|"done"|"merged"`).
    - `checkpoints/<task_id>.json`: Deliverable checkpoints with git commit SHAs, branch names, and summaries.

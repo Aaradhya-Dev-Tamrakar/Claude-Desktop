@@ -22,6 +22,9 @@ Automatically auto-detected when only operational state, memory dumps, or markdo
 .PARAMETER WhatIf
 Dry-run mode: previews changes, secret scan, and commit message without altering git repository state.
 Alias: -DryRun.
+
+.PARAMETER AccBranches
+Secret-scans and pushes local acc/* broker branches to origin without touching HEAD or main.
 #>
 
 [CmdletBinding()]
@@ -35,7 +38,9 @@ param (
     [switch]$SkipCI,
 
     [Alias("DryRun")]
-    [switch]$WhatIf
+    [switch]$WhatIf,
+
+    [switch]$AccBranches
 )
 
 Set-StrictMode -Version Latest
@@ -59,11 +64,11 @@ function Write-Success {
     Write-Status -Message $Message -Color ([System.ConsoleColor]::Green)
 }
 
-function Find-StagedSecrets {
-    $stagedDiff = git diff --cached -U0 -- ":!scripts/ci_self_healing.py" ":!sync.ps1" ":!sync.bat" 2>$null
-    if (-not $stagedDiff) { return @() }
+function Find-DiffSecrets {
+    param([string[]]$DiffLines)
+    if (-not $DiffLines) { return @() }
 
-    $addedLines = $stagedDiff | Where-Object { $_ -match '^\+[^+]' } | ForEach-Object { $_.Substring(1) }
+    $addedLines = $DiffLines | Where-Object { $_ -match '^\+[^+]' } | ForEach-Object { $_.Substring(1) }
     if (-not $addedLines) { return @() }
 
     $secretPatterns = @(
@@ -93,6 +98,11 @@ function Find-StagedSecrets {
     }
 
     return @($hits)
+}
+
+function Find-StagedSecrets {
+    $stagedDiff = git diff --cached -U0 -- ":!scripts/ci_self_healing.py" ":!sync.ps1" ":!sync.bat" 2>$null
+    return @(Find-DiffSecrets -DiffLines $stagedDiff)
 }
 
 function Test-ShouldSkipCI {
@@ -316,7 +326,32 @@ try {
     Write-Status -Message "Current branch: $currentBranch"
 
     if ($hasOrigin) {
-        $remoteBranchExists = (git ls-remote --heads origin $currentBranch 2>$null)
+        if ($AccBranches) {
+        $accRefs = @(git for-each-ref --format="%(refname:short)" "refs/heads/acc/*" 2>$null)
+        if ($accRefs.Count -eq 0) {
+            Write-Notice -Message "No local acc/* branches found."
+            exit 0
+        }
+        foreach ($accBranch in $accRefs) {
+            $diffLines = git diff -U0 "main...$accBranch" 2>$null
+            $hits = Find-DiffSecrets -DiffLines $diffLines
+            if (@($hits).Count -gt 0) {
+                Write-Error "Secret detected in '$accBranch'; aborting push."
+                exit 1
+            }
+            if ($WhatIf) {
+                Write-Status -Message "[WhatIf] Would push $accBranch -> origin/$accBranch" -Color ([System.ConsoleColor]::Magenta)
+            }
+            elseif ($hasOrigin) {
+                Write-Status -Message "Pushing $accBranch to origin..."
+                git push -u origin $accBranch
+            }
+        }
+        Write-Success -Message "Account branch sync complete."
+        exit 0
+    }
+
+    $remoteBranchExists = (git ls-remote --heads origin $currentBranch 2>$null)
         if ($remoteBranchExists) {
             Write-Status -Message "Pulling latest from origin/$currentBranch..."
             git pull --rebase --autostash origin $currentBranch

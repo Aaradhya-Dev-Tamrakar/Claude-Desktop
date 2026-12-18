@@ -7,12 +7,14 @@
       ],
       "env": {}
     },
-    "orchestrator-mcp": {
-      "command": "python",
+    "broker": {
+      "command": "{{REPO_ROOT}}\\.venv\\Scripts\\python.exe",
       "args": [
-        "{{REPO_ROOT}}\\mcp-servers\\orchestrator-mcp\\run_server.py"
+        "{{REPO_ROOT}}\\mcp-servers\\broker\\shim.py"
       ],
-      "env": {}
+      "env": {
+        "ORCH_ACCOUNT": "{{ACCOUNT}}"
+      }
     },
     "md2pdf-mcp": {
       "command": "{{REPO_ROOT}}\\.venv\\Scripts\\python.exe",
@@ -33,6 +35,13 @@
     }
   },
   "_disabled_mcpServers": {
+    "orchestrator-mcp": {
+      "command": "python",
+      "args": [
+        "{{REPO_ROOT}}\\mcp-servers\\orchestrator-mcp\\run_server.py"
+      ],
+      "env": {}
+    },
     "site-mcp": {
       "command": "python",
       "args": [

@@ -1,22 +1,22 @@
 [
   {
     "Account": "user3",
-    "Nickname": "xavier",
-    "Role": "worker_scout",
-    "PreferredModel": "Haiku 4.5",
-    "ThinkingBudget": 0,
     "CdpPort": 9224,
+    "Hwnd": 264064,
     "LaunchedAt": "2026-12-18T09:04:57Z",
-    "Hwnd": 264064
+    "Nickname": "xavier",
+    "PreferredModel": "Haiku 4.5",
+    "Role": "worker_scout",
+    "ThinkingBudget": 0
   },
   {
     "Account": "user4",
-    "Nickname": "adtbei79001",
-    "Role": "worker_reviewer",
-    "PreferredModel": "Haiku 4.5",
-    "ThinkingBudget": 0,
     "CdpPort": 9225,
+    "Hwnd": 1836858,
     "LaunchedAt": "2026-12-18T09:04:58Z",
-    "Hwnd": 1836858
+    "Nickname": "adtbei79001",
+    "PreferredModel": "Haiku 4.5",
+    "Role": "worker_reviewer",
+    "ThinkingBudget": 0
   }
 ]
