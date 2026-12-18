@@ -690,6 +690,43 @@ function Sync-TeamMcpConfig {
     $script:TeamMcpSyncCompleted = $true
 }
 
+function Start-BrokerDaemonIfNeeded {
+    param(
+        [Parameter(Mandatory = $true)][string]$RepoRoot,
+        [switch]$WhatIf
+    )
+
+    if ($script:BrokerStartChecked) { return }
+    $script:BrokerStartChecked = $true
+
+    $daemonScript = Join-Path $RepoRoot "mcp-servers\broker\daemon.py"
+    if (-not (Test-Path $daemonScript)) { return }
+
+    $infoPath = Join-Path $env:LOCALAPPDATA "claude-broker\broker.json"
+    if (Test-Path $infoPath) {
+        try {
+            $info = Get-Content $infoPath -Raw | ConvertFrom-Json
+            $health = Invoke-RestMethod -Uri "http://$($info.host):$($info.port)/health" -TimeoutSec 1 -ErrorAction Stop
+            if ($health.status -eq "ok") { return }
+        } catch { }
+    }
+
+    if ($WhatIf) {
+        Write-Host "  🔄 [WhatIf] Would start localhost broker daemon ($daemonScript)." -ForegroundColor DarkCyan
+        return
+    }
+
+    $pythonw = Join-Path $RepoRoot ".venv\Scripts\pythonw.exe"
+    if (-not (Test-Path $pythonw)) { $pythonw = "pythonw.exe" }
+
+    try {
+        Start-Process -FilePath $pythonw -ArgumentList "`"$daemonScript`"" -WorkingDirectory $RepoRoot -WindowStyle Hidden | Out-Null
+        Write-Host "  [+] Started localhost broker daemon." -ForegroundColor Green
+    } catch {
+        Write-Warning "Failed to start broker daemon: $_"
+    }
+}
+
 function Add-NewProfile {
     param(
         [string]$SuggestedName = ""
@@ -2525,6 +2562,8 @@ function Invoke-ProfileLaunch {
             }
         }
 
+        Start-BrokerDaemonIfNeeded -RepoRoot $PSScriptRoot -WhatIf:$WhatIf
+
         # Team interlink: force-merge shared MCP servers into all profiles
         # (and active native AppData) claude_desktop_config.json. Opt out with -NoTeamSync.
         if (-not $NoTeamSync) {
@@ -2681,6 +2720,8 @@ function Sync-TeamConfigAfterLaunchBatch {
     param(
         [Parameter(Mandatory = $true)][int]$AccountCount
     )
+
+    Start-BrokerDaemonIfNeeded -RepoRoot $PSScriptRoot -WhatIf:$WhatIf
 
     if ($NoTeamSync -or $AccountCount -le 1) { return }
 
