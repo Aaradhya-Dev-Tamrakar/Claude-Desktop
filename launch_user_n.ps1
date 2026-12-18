@@ -1,4 +1,4 @@
-param (
+﻿param (
     [string]$Account,
     # Non-interactive mode selection. "Isolated" = single-profile swap (the
     # historical default behavior); "Concurrent" = one or more profiles as
@@ -48,7 +48,15 @@ param (
     # Skip the trailing 'Press Enter to close this window' prompt (for automated / scripted runs)
     [switch]$NoPrompt,
     # Automatically sync repository via sync.ps1 on launch (default: false for manual version control)
-    [switch]$AutoSync
+    [switch]$AutoSync,
+    # Back up Claude Desktop profiles and profiles.json via backup-profiles.ps1
+    [switch]$Backup,
+    # Restore Claude Desktop profiles (and optionally profiles.json) via restore-profiles.ps1
+    [switch]$Restore,
+    # Target/source directory for -Backup or -Restore
+    [string]$BackupDir,
+    # Also restore profiles.json and .active_profile during -Restore
+    [switch]$RestoreConfig
 )
 
 try {
@@ -1967,6 +1975,27 @@ function Set-ClaudeWindowsLayout {
 
 if ($TestHook) {
     return
+}
+
+if ($Backup) {
+    $backupScript = Join-Path $PSScriptRoot "backup-profiles.ps1"
+    $bParams = @{ WhatIf = [bool]$WhatIf }
+    if ($BackupDir) { $bParams["BackupDir"] = $BackupDir }
+    if ($Users) { $bParams["Users"] = $Users }
+    & $backupScript @bParams
+    exit $LASTEXITCODE
+}
+
+if ($Restore) {
+    $restoreScript = Join-Path $PSScriptRoot "restore-profiles.ps1"
+    $rParams = @{
+        WhatIf        = [bool]$WhatIf
+        RestoreConfig = [bool]$RestoreConfig
+    }
+    if ($BackupDir) { $rParams["BackupDir"] = $BackupDir }
+    if ($Users) { $rParams["Users"] = $Users }
+    & $restoreScript @rParams
+    exit $LASTEXITCODE
 }
 
 function Invoke-NlmLogin {

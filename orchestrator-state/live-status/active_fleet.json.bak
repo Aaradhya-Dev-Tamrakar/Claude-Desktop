@@ -1,0 +1,22 @@
+[
+  {
+    "Account": "user1",
+    "Nickname": "adevtmr",
+    "Role": "orchestrator",
+    "PreferredModel": "Sonnet 5",
+    "ThinkingBudget": 0,
+    "CdpPort": 9222,
+    "LaunchedAt": "2026-12-14T14:51:27Z",
+    "Hwnd": 1640092
+  },
+  {
+    "Account": "user2",
+    "Nickname": "dev83",
+    "Role": "orchestrator",
+    "PreferredModel": "Sonnet 5",
+    "ThinkingBudget": 0,
+    "CdpPort": 9223,
+    "LaunchedAt": "2026-12-14T14:51:28Z",
+    "Hwnd": 2819132
+  }
+]

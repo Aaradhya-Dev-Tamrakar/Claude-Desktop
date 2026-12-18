@@ -120,7 +120,7 @@ Coordination across multiple Claude Desktop accounts (`user1` Lead, `user2` Code
      ```
 3. **Cognitive Separation**:
    - **Architect / Lead (`user1` `adevtmr`)**: Initializes scratchpad, decomposes tasks via `create_task`, delegates work, synthesizes final merges via `merge_results`.
-   - **Builder / Coder (`user2` `dev83`)**: Claims code tasks via `claim_task`, implements edits in the workspace, verifies tests, submits checkpoints via `submit_checkpoint`, and logs progress to scratchpad.
+   - **Builder / Coder (`user2` `kec-ms-pro`)**: Claims code tasks via `claim_task`, implements edits in the workspace, verifies tests, submits checkpoints via `submit_checkpoint`, and logs progress to scratchpad.
    - **Adversarial QA Reviewer (`user6` `adt_ieee`)**: Audits deliverables against task specs, authentic git commit SHAs, and test proofs. Submits verdicts via `submit_qa_review` (`pass` $\to$ `merged`, `revision_needed` $\to$ `pending` for rework).
 
 ---

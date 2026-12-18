@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Pester specs for launch_user_n.ps1's pure and mockable logic.
 
@@ -672,5 +672,54 @@ Describe "TestHook contract" {
         Get-Command Initialize-WindowHelperType -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
         Get-Command Set-ClaudeWindowsLayout -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
         Get-Command Wait-WindowClosePrompt -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+    }
+}
+
+Describe "Profile Backup and Restore scripts" {
+    It "backs up profiles and profiles.json with manifest, respecting -WhatIf" {
+        $profilesDir = Join-Path $TestDrive "profiles"
+        $cfgFile = Join-Path $TestDrive "profiles.json"
+        $bakDir = Join-Path $TestDrive "bak1"
+        New-Item -ItemType Directory -Force -Path (Join-Path $profilesDir "user1"), (Join-Path $profilesDir "user2") | Out-Null
+        Set-Content -Path (Join-Path $profilesDir "user1\state.txt") -Value "u1-data" -Encoding UTF8
+        Set-Content -Path (Join-Path $profilesDir "user2\state.txt") -Value "u2-data" -Encoding UTF8
+        Set-Content -Path $cfgFile -Value '{"user1":{},"user2":{}}' -Encoding UTF8
+
+        $backupScript = Join-Path $PSScriptRoot "..\backup-profiles.ps1"
+
+        & $backupScript -BackupDir $bakDir -ProfilesDir $profilesDir -ConfigFile $cfgFile -WhatIf
+        $LASTEXITCODE | Should -Be 0
+        (Test-Path $bakDir) | Should -Be $false
+
+        & $backupScript -BackupDir $bakDir -ProfilesDir $profilesDir -ConfigFile $cfgFile
+        $LASTEXITCODE | Should -Be 0
+        (Test-Path (Join-Path $bakDir "profiles.json")) | Should -Be $true
+        (Test-Path (Join-Path $bakDir "backup-manifest.json")) | Should -Be $true
+        (Get-Content (Join-Path $bakDir "user1\state.txt") -Raw).Trim() | Should -Be "u1-data"
+        (Get-Content (Join-Path $bakDir "user2\state.txt") -Raw).Trim() | Should -Be "u2-data"
+    }
+
+    It "restores selected users and optionally profiles.json with pre-restore backup" {
+        $profilesDir = Join-Path $TestDrive "live_profiles"
+        $cfgFile = Join-Path $TestDrive "live_profiles.json"
+        $bakDir = Join-Path $TestDrive "bak_src"
+
+        New-Item -ItemType Directory -Force -Path (Join-Path $profilesDir "user1"), (Join-Path $profilesDir "user2") | Out-Null
+        Set-Content -Path (Join-Path $profilesDir "user1\state.txt") -Value "live-u1" -Encoding UTF8
+        Set-Content -Path (Join-Path $profilesDir "user2\state.txt") -Value "live-u2" -Encoding UTF8
+        Set-Content -Path $cfgFile -Value '{"user1":{"n":"live"}}' -Encoding UTF8
+
+        New-Item -ItemType Directory -Force -Path (Join-Path $bakDir "user1"), (Join-Path $bakDir "user2") | Out-Null
+        Set-Content -Path (Join-Path $bakDir "user1\state.txt") -Value "bak-u1" -Encoding UTF8
+        Set-Content -Path (Join-Path $bakDir "user2\state.txt") -Value "bak-u2" -Encoding UTF8
+        Set-Content -Path (Join-Path $bakDir "profiles.json") -Value '{"user1":{"n":"restored"}}' -Encoding UTF8
+
+        $restoreScript = Join-Path $PSScriptRoot "..\restore-profiles.ps1"
+        & $restoreScript -BackupDir $bakDir -Users @("user2") -ProfilesDir $profilesDir -ConfigFile $cfgFile -RestoreConfig -NoBackup -NoStop
+        $LASTEXITCODE | Should -Be 0
+
+        (Get-Content (Join-Path $profilesDir "user1\state.txt") -Raw).Trim() | Should -Be "live-u1"
+        (Get-Content (Join-Path $profilesDir "user2\state.txt") -Raw).Trim() | Should -Be "bak-u2"
+        (Get-Content $cfgFile -Raw).Trim() | Should -Be '{"user1":{"n":"restored"}}'
     }
 }

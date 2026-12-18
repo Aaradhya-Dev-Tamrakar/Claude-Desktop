@@ -24,6 +24,7 @@ $RECYCLE.BIN/
 
 # Claude Desktop profile runtime output
 .claude-profiles/
+backups/
 
 # Python bytecode/cache (mcp-servers/notebooklm-mcp/run_server.py)
 .venv/

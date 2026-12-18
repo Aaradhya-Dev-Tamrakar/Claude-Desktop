@@ -7,21 +7,21 @@
     "thinking": false,
     "cdp_port": 9222,
     "path": "%USERPROFILE%\\.claude-profiles\\user1",
-    "first_login_time": "2026-10-23 14:04:28",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:34:05"
+    "last_login_date": "2026-12-18",
+    "last_login_time": "08:51:17",
+    "first_login_time": "2026-12-18 08:51:17"
   },
   "user2": {
-    "nickname": "dev83",
+    "nickname": "kec-ms-pro",
     "role": "orchestrator",
     "preferred_model": "Sonnet 5",
     "effort": "Low",
     "thinking": false,
     "cdp_port": 9223,
     "path": "%USERPROFILE%\\.claude-profiles\\user2",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "20:07:31",
-    "first_login_time": "2026-10-23 20:07:31"
+    "first_login_time": "2026-12-18 08:54:22",
+    "last_login_date": "2026-12-18",
+    "last_login_time": "09:15:06"
   },
   "user3": {
     "nickname": "xavier",
@@ -31,9 +31,9 @@
     "thinking": false,
     "cdp_port": 9224,
     "path": "%USERPROFILE%\\.claude-profiles\\user3",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:04:32",
-    "first_login_time": "2026-10-23 14:04:32"
+    "last_login_date": "2026-12-18",
+    "last_login_time": "09:04:57",
+    "first_login_time": "2026-12-18 09:04:57"
   },
   "user4": {
     "path": "%USERPROFILE%\\.claude-profiles\\user4",
@@ -43,9 +43,9 @@
     "effort": "Low",
     "thinking": false,
     "cdp_port": 9225,
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:04:33",
-    "first_login_time": "2026-10-23 14:04:33"
+    "last_login_date": "2026-12-18",
+    "last_login_time": "09:04:58",
+    "first_login_time": "2026-12-18 09:04:58"
   },
   "user5": {
     "nickname": "games2061",
@@ -58,160 +58,5 @@
     "last_login_date": "2026-10-23",
     "last_login_time": "14:17:30",
     "first_login_time": "2026-10-23 14:17:30"
-  },
-  "user6": {
-    "nickname": "adt_ieee",
-    "role": "qa_reviewer",
-    "preferred_model": "Sonnet 5",
-    "effort": "Low",
-    "thinking": false,
-    "cdp_port": 9227,
-    "path": "%USERPROFILE%\\.claude-profiles\\user6",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:17:34",
-    "first_login_time": "2026-10-23 14:17:34"
-  },
-  "user7": {
-    "nickname": "adtmr",
-    "role": "formatter",
-    "preferred_model": "Haiku 4.5",
-    "effort": "Low",
-    "thinking": false,
-    "cdp_port": 9228,
-    "path": "%USERPROFILE%\\.claude-profiles\\user7",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:17:35",
-    "first_login_time": "2026-10-23 14:17:35"
-  },
-  "user8": {
-    "nickname": "majprj01",
-    "role": "overflow_worker",
-    "preferred_model": "Sonnet 5",
-    "effort": "Low",
-    "thinking": false,
-    "cdp_port": 9229,
-    "path": "%USERPROFILE%\\.claude-profiles\\user8",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:17:36",
-    "first_login_time": "2026-10-23 14:17:36"
-  },
-  "user9": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user9",
-    "nickname": "adevtm",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:18:23",
-    "first_login_time": "2026-10-23 14:18:23"
-  },
-  "user10": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user10",
-    "nickname": "a.claude0",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:18:26",
-    "first_login_time": "2026-10-23 14:18:26"
-  },
-  "user11": {
-    "nickname": "a.claude1",
-    "path": "%USERPROFILE%\\.claude-profiles\\user11",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:18:27",
-    "first_login_time": "2026-10-23 14:18:27"
-  },
-  "user12": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user12",
-    "nickname": "bei7923",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:18:28",
-    "first_login_time": "2026-10-23 14:18:28"
-  },
-  "user13": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user13",
-    "nickname": "tmfamily0",
-    "last_login_date": "2026-09-05",
-    "last_login_time": "19:11:46",
-    "first_login_time": "2026-09-05 19:11:46"
-  },
-  "user14": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user14",
-    "nickname": "kaaliz",
-    "last_login_date": "2026-09-05",
-    "last_login_time": "19:11:55",
-    "first_login_time": "2026-09-05 19:11:55"
-  },
-  "user15": {
-    "nickname": "ieeekecktm",
-    "path": "%USERPROFILE%\\.claude-profiles\\user15",
-    "last_login_date": "2026-09-04",
-    "last_login_time": "14:51:17",
-    "first_login_time": "2026-09-04 14:51:17"
-  },
-  "user16": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user16",
-    "nickname": "kecmakerspace",
-    "last_login_date": "2026-09-02",
-    "last_login_time": "15:52:59",
-    "first_login_time": "2026-09-02 15:52:59"
-  },
-  "user17": {
-    "nickname": "majprj34",
-    "path": "%USERPROFILE%\\.claude-profiles\\user17",
-    "last_login_date": "2026-09-02",
-    "last_login_time": "15:53:08",
-    "first_login_time": "2026-09-02 15:53:08"
-  },
-  "user18": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user18",
-    "nickname": "majprj39",
-    "last_login_date": "2026-09-02",
-    "last_login_time": "15:53:19",
-    "first_login_time": "2026-09-02 15:53:19"
-  },
-  "user19": {
-    "nickname": "majprj43",
-    "path": "%USERPROFILE%\\.claude-profiles\\user19",
-    "last_login_date": "2026-09-02",
-    "last_login_time": "15:53:29",
-    "first_login_time": "2026-09-02 15:53:29"
-  },
-  "user20": {
-    "nickname": "offheart",
-    "path": "%USERPROFILE%\\.claude-profiles\\user20",
-    "last_login_date": "2026-09-04",
-    "last_login_time": "14:51:18",
-    "first_login_time": "2026-09-04 14:51:18"
-  },
-  "user21": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user21",
-    "nickname": "a.claude2",
-    "first_login_time": "2026-09-05 10:34:07",
-    "last_login_date": "2026-09-05",
-    "last_login_time": "11:25:56"
-  },
-  "user22": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user22",
-    "nickname": "a.claude3",
-    "last_login_date": "2026-09-05",
-    "last_login_time": "10:20:17",
-    "first_login_time": "2026-09-05 10:20:17"
-  },
-  "user23": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user23",
-    "nickname": "a.claude4",
-    "last_login_date": "2026-09-05",
-    "last_login_time": "10:20:18",
-    "first_login_time": "2026-09-05 10:20:18"
-  },
-  "user24": {
-    "nickname": "a.claude5",
-    "path": "%USERPROFILE%\\.claude-profiles\\user24",
-    "first_login_time": "2026-09-05 10:11:36",
-    "last_login_date": "2026-09-05",
-    "last_login_time": "10:20:18"
-  },
-  "user25": {
-    "path": "%USERPROFILE%\\.claude-profiles\\user25",
-    "nickname": "a.claude6",
-    "last_login_date": "2026-10-23",
-    "last_login_time": "14:19:21",
-    "first_login_time": "2026-10-23 14:19:21"
   }
 }
