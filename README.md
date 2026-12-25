@@ -1,5 +1,7 @@
 # Claude Desktop Multi-Profile Orchestration & FastMCP Ecosystem
 
+<img src="docs/logo.svg" alt="Claude-Desktop logo" width="120">
+
 Orchestrate multiple isolated Windows Claude Desktop accounts through terminal-independent PowerShell profile launching, stdio FastMCP coordination, and decentralized filesystem state contracts.
 
 ---
